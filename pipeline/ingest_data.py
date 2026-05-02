@@ -52,7 +52,10 @@ def run():
 @click.option('--pg-host', default='localhost', help='PostgreSQL host')
 @click.option('--pg-port', default=5432, type=int, help='PostgreSQL port')
 @click.option('--pg-db', default='ny_taxi', help='PostgreSQL database name')
+@click.option('--year', default=2021, type=int, help='PostgreSQL database name')
+@click.option('--month', default=1, type=int, help='PostgreSQL database name')
 @click.option('--target-table', default='yellow_taxi_data', help='Target table name')
+@click.option('--chunksize', default=100000, type=int, help='PostgreSQL database name')
 def run(pg_user, pg_pass, pg_host, pg_port, pg_db, year, month, chunksize, target_table):
     """Ingest NYC data into PostgreSQL database"""
     prefix = 'https://raw.githubusercontent.com/meiyin05/SQL-Exploratory-Data-Analysis-Project/main'
